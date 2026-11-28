@@ -1,0 +1,355 @@
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\journal{Linear Algebra and its Applications}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Rng}{\operatorname{rng}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\setlength{\emergencystretch}{1.5em}
+
+\begin{document}
+\begin{frontmatter}
+\title{A sharp Nordhaus--Gaddum inequality for the normalized Laplacian spectral gap}
+% Insert the agreed author list, affiliations and corresponding author's email here.
+% \author[inst1]{Full name\corref{cor1}}
+% \ead{email}
+% \cortext[cor1]{Corresponding author.}
+% \affiliation[inst1]{organization={Department and university},
+%   addressline={Street address},city={City},postcode={Postal code},country={Country}}
+\begin{abstract}
+Let $\nu_2(G)$ be the second smallest eigenvalue of the normalized Laplacian of a graph $G$, with each isolated vertex contributing a zero eigenvalue. We prove that every graph of order $n\ge5$ satisfies
+$\max\{\nu_2(G),\nu_2(\overline G)\}\ge 2/(n-1)$.
+Equality holds precisely when one of the two graphs is obtained by identifying a vertex of one clique with a vertex of another clique of the same order. This proves the conjecture of Faught, Kempton and Knudson, who established that these graphs attain the bound. Assume that both graphs have diameter three and that neither gap exceeds $2/(n-1)$. The overlap of the absolute values of their centered gap eigenfunctions then controls both the sum of their energies and their mixed fourth moment. For $n\ge14$ this forces one of the two centered vectors, scaled to have range one, to have squared norm at most $5/4$. A single rational calculation excludes this possibility using the eigenvalue equations along a shortest path. For $5\le n\le13$ we group the graphs by their adjacencies to an induced four-vertex path and prove strictness using integer matrix bounds valid for entire families of completions.
+\end{abstract}
+\begin{keyword}
+Normalized Laplacian \sep Spectral gap \sep Graph complement \sep Nordhaus--Gaddum inequality \sep Algebraic connectivity
+\MSC[2020] 05C50 \sep 05C35 \sep 15A18
+\end{keyword}
+\end{frontmatter}
+
+\section{Introduction}\label{sec:intro}
+
+Let $G$ be a finite simple graph and $\overline G$ its complement on the same vertex set. Their ordinary Laplacians satisfy
+\[
+ L(G)+L(\overline G)=nI-J,
+\]
+where $n$ is the number of vertices and $J$ is the all-ones matrix. On the orthogonal complement of the constant vectors, this identity pairs each Laplacian eigenvalue of $G$ with an eigenvalue of $\overline G$. Degree normalization changes the two matrices by different diagonal factors. The question considered here is how small their second normalized Laplacian eigenvalues can be simultaneously.
+
+Write $A(H)$ and $D(H)$ for the adjacency and degree matrices of a graph $H$, and put $L(H)=D(H)-A(H)$. We order the eigenvalues of
+\[
+ \mathcal L(H)=D(H)^{-1/2}L(H)D(H)^{-1/2}
+\]
+with multiplicity and denote the second by $\nu_2(H)$. We take $D(H)^{-1/2}_{ii}=0$ at a vertex of degree zero. In particular, $\nu_2(H)=0$ whenever $H$ is disconnected.
+
+Faught, Kempton and Knudson~\cite{FKK} proved that the larger of the two gaps is at least $2/n^2$. They also found graphs of every odd order for which it is $2/(n-1)$. They conjectured that this value is a lower bound for every $n\ge5$ and identified the proposed equality cases~\cite[Conjecture~3.3, author version]{FKK}. Kim and Madras~\cite[Theorem~1.1]{KM} established the order of magnitude by proving the bound $(3-\sqrt5)/(8(n-1))$ for all graphs. The preprint~\cite[Theorem~2]{majority} proves the sharp bound and classifies equality when one graph admits a partition of its vertices into two sets such that each vertex is adjacent to more than half of the opposite set. We prove the conjectured bound and equality classification for arbitrary graphs.
+
+\begin{theorem}\label{th:main}
+For every finite simple graph $G$ of order $n\ge5$,
+\[
+ \max\{\nu_2(G),\nu_2(\overline G)\}\ge\frac{2}{n-1}.
+\]
+Equality holds if and only if $n=2m+1$ and either $G$ or $\overline G$ is isomorphic to $K_1\vee(K_m\sqcup K_m)$.
+\end{theorem}
+
+Here $\sqcup$ denotes disjoint union and $\vee$ denotes the graph join. In the equality case the two graphs are two copies of $K_{m+1}$ sharing a single vertex and their complement $K_{m,m}\sqcup K_1$. Their gaps are $1/m$ and $0$, respectively, as shown in~\cite[Corollary~3.5, author version]{FKK}. Theorem~\ref{th:main} establishes that these are the only equality pairs. In particular, the inequality is strict at every even order $n\ge6$. The four-vertex path shows why the hypothesis $n\ge5$ is needed. It is self-complementary, and the vector $(2,1,-1,-2)^T$ in path order satisfies $Lf=\tfrac12 Df$, so both gaps are at most $1/2<2/3$.
+
+Kim and Madras~\cite[Section~4]{KM} reduce the problem to the cases in which one graph has diameter at most two or both have diameter three. For the first case we obtain a bound on the gap of the diameter-two graph itself, answering a question discussed in~\cite[Section~7]{majority}. Section~\ref{sec:comparison} proves more generally that $\nu_2(H)\ge 2/(n-1)$ whenever its ordinary algebraic connectivity is at least one, and identifies the equality case under this hypothesis.
+
+For the diameter-three case, Einollahzadeh and Karkhaneei's argument for the ordinary Laplacian~\cite{EK} suggests comparing the mixed fourth moment of the two eigenfunctions with the sum of their energies. For the normalized Laplacian we also need an upper bound on this energy sum. We obtain one by retaining the same parameter in both estimates, namely the inner product of the coordinatewise absolute values of the two centered unit eigenfunctions. Together the estimates imply the squared norm bound $5/4$ after the larger range is scaled to one (Section~\ref{sec:moment}). The eigenvalue equations then give lower bounds for the squared mass on and around a shortest path between extremal vertices. A fixed rational calculation shows that these bounds are incompatible for every $n\ge14$ (Section~\ref{sec:geodesic}).
+
+For $5\le n\le13$ we instead fix an induced path on four vertices and group the other vertices by their nine possible neighborhoods on the path. A single positive definiteness test can certify every completion of the remaining undetermined edges. Section~\ref{sec:finite} uses this test to prove strictness for all diameter-three pairs in that range.
+
+\section{A comparison of quadratic forms and its equality case}\label{sec:comparison}
+
+Throughout the proof the graphs have order $n\ge5$. Write $a(H)=\lambda_2(L(H))$ for the ordinary algebraic connectivity, $Q(H)=D(H)+A(H)$ for the signless Laplacian, and $\E_H(x)=x^TL(H)x$. Let $\one$ denote the all-ones vector and $\vol(H)=\sum_i d_i$, with $d_i$ the degree of vertex $i$ in $H$.
+
+\begin{lemma}\label{lem:comparison}
+If $H$ is connected and has $n\ge5$ vertices, then
+\begin{equation}\label{eq:comparison}
+ \nu_2(H)\ge \frac{2a(H)}{n-2+a(H)}.
+\end{equation}
+Suppose $\nu_2(H)\le 2/(n-1)$. Let $f$ be a nonconstant solution of $L(H)f=\nu_2(H)D(H)f$, let $x=f-(\one^Tf/n)\one$, and let $m_D=\sum_i d_i x_i/\vol(H)$. Then
+\begin{equation}\label{eq:budget}
+ (n-2)\E_H(x)+x^TQ(\overline H)x+2\vol(H)m_D^2
+ \le (n-2)\norm{x}_2^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Multiplication of the eigenvalue equation by $\one^T$ gives $\sum_i d_i f_i=0$, so $f=x-m_D\one$. In particular,
+\[
+ \E_H(x)=\nu_2(H)\bigl(x^TD(H)x-\vol(H)m_D^2\bigr).
+\]
+We use the complementary quadratic-form identity from the proof of Lemma~1 in~\cite{majority}. In the present notation, $2D(H)=L(H)+Q(H)$, $Q(H)+Q(\overline H)=(n-2)I+J$ and $x\perp\one$ give
+\[
+ \frac{2\E_H(x)}{\nu_2(H)}
+ =\E_H(x)+(n-2)\norm{x}_2^2-x^TQ(\overline H)x-2\vol(H)m_D^2.
+\]
+Dropping the last two terms on the right and using $\E_H(x)\ge a(H)\norm{x}_2^2$ proves~\eqref{eq:comparison}. Under the assumed upper bound on $\nu_2(H)$, the left-hand side is at least $(n-1)\E_H(x)$, giving~\eqref{eq:budget}.
+\end{proof}
+
+\begin{proposition}\label{prop:equality}
+If $a(H)\ge1$, then $\nu_2(H)\ge2/(n-1)$. Equality holds precisely when $n=2m+1$ and $H=K_1\vee(K_m\sqcup K_m)$ up to isomorphism.
+\end{proposition}
+\begin{proof}
+The lower bound follows from~\eqref{eq:comparison}. If equality holds, the inequality $\E_H(x)\ge\norm{x}_2^2$ and~\eqref{eq:budget} force
+\[
+ L(H)x=x,\qquad Q(\overline H)x=0,\qquad m_D=0.
+\]
+Indeed, $x$ attains the minimum of the ordinary Laplacian Rayleigh quotient on $\one^\perp$, and $Q(\overline H)$ is positive semidefinite. Put $B=\overline H$. Complementation gives $L(B)x=(n-1)x$, while
+\[
+ 0=x^TQ(B)x=\sum_{ij\in E(B)}(x_i+x_j)^2.
+\]
+On a component containing a nonzero coordinate, the coordinates therefore have constant magnitude and alternate in sign. Adding the equations for $L(B)$ and $Q(B)$ shows that each vertex of this component has degree $m=(n-1)/2$ in $B$. In particular $m$ is an integer. The two parts of an $m$-regular bipartite component have equal size and contain at least $m$ vertices each. As $n=2m+1$, they have size exactly $m$. Thus $B=K_{m,m}\sqcup K_1$.
+
+Conversely, let $H=K_1\vee(K_m\sqcup K_m)$. The star centered at the joining vertex is a spanning subgraph, so $a(H)\ge a(K_{1,2m})=1$. The vector taking values $1$ and $-1$ on the two $m$-cliques and $0$ at their common neighbor satisfies $Lf=m^{-1}Df$. Together with the lower bound this proves $\nu_2(H)=1/m$.
+\end{proof}
+
+\begin{lemma}\label{lem:diameters}
+If one of $G,\overline G$ has diameter at most two, Proposition~\ref{prop:equality} applies to that graph. Otherwise both graphs are connected and have diameter three.
+\end{lemma}
+\begin{proof}
+For a connected graph $H$ of diameter at most two, the inequality $a(H)\ge1$ follows from the eigenvalue equations at a maximum $p$ and a minimum $q$ of an ordinary Fiedler vector $z$~\cite[Lemma~5, author version]{EK}. Subtracting the equation at $q$ from the one at $p$ gives
+\[
+ a(H)(z_p-z_q)
+ =\sum_{i\sim p}(z_p-z_i)+\sum_{j\sim q}(z_j-z_q).
+\]
+All summands are nonnegative. An edge $pq$ contributes $2(z_p-z_q)$, and a common neighbor contributes $z_p-z_q$.
+
+For the diameter reduction used in~\cite[Section~4]{KM}, count the distance between vertices in different components as infinite. Two vertices at distance greater than two in $G$ form an edge in $\overline G$ whose endpoints together are adjacent to every other vertex. A graph with such a dominating edge is connected and has diameter at most three. Apply this observation in both directions when neither graph has diameter at most two.
+\end{proof}
+\section{Bounding the two energies by the overlap of the eigenfunctions}\label{sec:moment}
+
+Einollahzadeh and Karkhaneei~\cite{EK} bounded a mixed fourth moment by the larger coordinate range and the two ordinary Laplacian energies. In the normalized problem the signless Laplacian terms in~\eqref{eq:budget} lead to a complementary upper estimate for the same energies. For a real vector $u$, write
+$\Rng(u)=\max_i u_i-\min_i u_i$ and let $|u|$ denote the vector of coordinatewise absolute values.
+
+\begin{lemma}\label{lem:range}
+Suppose that $G$ and $\overline G$ are connected and that both normalized gaps are at most $2/(n-1)$. In each graph take a generalized eigenfunction $Lf=\nu_2 Df$, subtract its ordinary mean and scale to unit Euclidean norm. Denote the resulting vectors by $x$ and $y$, respectively. Set $z=\langle |x|,|y|\rangle$ and $R=\max\{\Rng(x),\Rng(y)\}$. Then
+\begin{equation}\label{eq:range-joint}
+ \frac{1}{R^2}\le \frac{n-4+nz}{(n-3)(1+z^2)}.
+\end{equation}
+In particular, if $n\ge14$, one of the two centered eigenfunctions has squared norm at most $5/4$ when scaled to have range one.
+\end{lemma}
+
+\begin{proof}
+Write $E_x=x^TL(G)x$ and $E_y=y^TL(\overline G)y$. As in the proof of Proposition~4 in~\cite{majority}, both $(x_i-x_j)^2$ and $(x_i+x_j)^2$ dominate $(|x_i|-|x_j|)^2$. Taking the first term on the edges of $G$ and the second on its nonedges gives
+\[
+ E_x+x^TQ(\overline G)x\ge
+ \sum_{i<j}(|x_i|-|x_j|)^2=n-\norm{x}_1^2 .
+\]
+Subtracting this lower bound from \eqref{eq:budget} gives $(n-3)E_x\le\norm{x}_1^2-2$. The same inequality holds for $y$. The matrix with columns $|x|,|y|$ has Gram matrix
+$\bigl(\begin{smallmatrix}1&z\\ z&1\end{smallmatrix}\bigr)$.
+Its squared operator norm is $1+z$. Testing the transpose on $\one$ therefore yields
+\begin{equation}\label{eq:combined-energy}
+ (n-3)(E_x+E_y)\le\norm{x}_1^2+\norm{y}_1^2-4\le n(1+z)-4.
+\end{equation}
+
+The fourth-moment identity of Einollahzadeh and Karkhaneei~\cite[author version, proof of Lemma~4]{EK}, specialized to our centered unit vectors, gives
+\begin{align}
+ \sum_{i<j}(x_i-x_j)^2(y_i-y_j)^2
+ &= 1+n\sum_i x_i^2 y_i^2+2\langle x,y\rangle^2 \notag\\
+ &\ge 1+z^2 .\label{eq:mixed-moment}
+\end{align}
+The last step retains the overlap $z$ from~\eqref{eq:combined-energy}, using $z^2\le n\sum_i x_i^2y_i^2$. Following the range estimate in~\cite[author version, proof of Theorem~1, Step~1]{EK}, we split the sum by adjacency. On edges of $G$ the factor $(y_i-y_j)^2$ is at most $R^2$, and on edges of $\overline G$ the same holds for $(x_i-x_j)^2$. Thus the left-hand side of \eqref{eq:mixed-moment} is at most $R^2(E_x+E_y)$. Combining this with \eqref{eq:combined-energy} proves \eqref{eq:range-joint}.
+
+The bound on the right of \eqref{eq:range-joint} is at most $5/4$ if
+$(5n-15)z^2-4nz+n+1\ge0$. For $n\ge14$ this quadratic has positive leading coefficient and discriminant $-4(n^2-10n-15)<0$. Dividing the vector of range $R$ by $R$ finishes the proof.
+\end{proof}
+
+\section{Extremal coordinates and shortest paths}\label{sec:geodesic}
+
+Assume throughout this section that both graphs have diameter three, $n\ge14$, and both normalized gaps are at most $2/(n-1)$. By Lemma~\ref{lem:range}, one side $H$ has a centered eigenfunction $x$ with range one and
+\begin{equation}\label{eq:small-norm}
+ \sum_i x_i^2\le U:=\frac54,\qquad \nu:=\nu_2(H)\le h:=\frac2{13}.
+\end{equation}
+Shortest paths between extrema have been used to bound Laplacian energy for complementary graphs~\cite[proof of Theorem~1, Step~2, author version]{EK} and for normalized Laplacian eigenfunctions~\cite[proof of Lemma~1]{ACTT}. Here we use the eigenvalue equations to bound the squared mass of the coordinates both on the path and among its neighbors. These bounds will contradict~\eqref{eq:small-norm}.
+
+Choose $p,q$ at which $x$ attains its maximum $\alpha$ and minimum $-\beta$. Replacing $x$ by $-x$ if necessary gives $\alpha\ge1/2$ and $\beta=1-\alpha$. Let $f$ denote the translate of $x$ with degree-weighted mean zero, so $L(H)f=\nu D(H)f$. Write $f_p=\theta$ and $f_q=\theta-1$. Positivity of all degrees gives $0<\theta<1$. At every vertex $v$ we have
+\begin{equation}\label{eq:local-average}
+ \frac1{d_v}\sum_{j\sim v}x_j=x_v-\nu f_v.
+\end{equation}
+
+For $\nu<2/(n-1)$ the endpoint equations already imply that the extrema are nonadjacent and have at most one common neighbor~\cite[Section~6]{majority}. We need the same conclusion at the threshold, together with degree bounds independent of $n$.
+
+\begin{lemma}\label{lem:extremal-degrees}
+The vertices $p,q$ are nonadjacent and have at most one common neighbor. Their degrees $r=d_p$ and $s=d_q$ satisfy $r\le10$ and $s\le405$.
+\end{lemma}
+\begin{proof}
+At the two extrema, \eqref{eq:local-average} gives the identities
+\begin{equation}\label{eq:deficit-sums}
+ \sum_{i\sim p}(\alpha-x_i)=r\nu\theta,\qquad
+ \sum_{i\sim q}(x_i+\beta)=s\nu(1-\theta).
+\end{equation}
+Both sums have nonnegative summands, and their combined sum is at most $\nu(n-1)\le2$. If $pq$ were an edge, its two contributions would already sum to two. Equality would then require $r=s=n-1$ since $0<\theta<1$. Every other vertex would have to have value both $\alpha$ and $-\beta$, a contradiction. Thus $r,s\le n-2$, and the combined sum is strictly less than two. Each common neighbor contributes exactly one.
+
+The average of $x$ on $N(p)$ is at least $\alpha-h\theta\ge 1/2-h>0$. Cauchy--Schwarz and \eqref{eq:small-norm} give $r(1/2-h)^2\le U$, hence $r\le10$. Some vertex in $N(p)$ has value at least $\alpha-h\theta$, so $2(\alpha-h\theta)^2\le \alpha^2+(\alpha-h\theta)^2\le U$. Consequently
+\[
+ \beta-h(1-\theta)=1-h-(\alpha-h\theta)
+ \ge \frac{11}{13}-\sqrt{\frac58}>\frac1{18}.
+\]
+The average of $-x$ on $N(q)$ is at least $\beta-h(1-\theta)$. A second application of Cauchy--Schwarz yields $s\le 18^2 U=405$.
+\end{proof}
+
+The bounds in Lemma~\ref{lem:extremal-degrees} leave only two continuous parameters, $\alpha$ and $\theta$. We give the necessary inequalities for these parameters on an arbitrary closed rectangle $[a,A]\times[t,T]\subseteq[1/2,1]\times[0,1]$ of positive side lengths. Set
+\begin{align*}
+ b&=1-A, & B&=1-a, & e&=hT, & w&=h(1-t),\\
+ \ell&=\min\{1,re\}, & j&=\min\{1,sw\}.
+\end{align*}
+Thus $b\le\beta\le B$. By \eqref{eq:deficit-sums}, each vertex in $N(p)$ has deficit $\alpha-x_i\le\ell$, and the total over $N(p)$ is at most $re$. The corresponding bounds for $x_i+\beta$ on $N(q)$ are $j$ and $sw$.
+
+Write $u_+=\max\{u,0\}$. For $k>0$ put $M(k,a,S)=k(a-S/k)_+^2$, and put $M(0,a,S)=0$. If $k$ coordinates have total deficit from $\alpha$ at most $S$, then their mean is at least $a-S/k$. Convexity of $u\mapsto(u_+)^2$ shows that the sum of their squared positive parts is at least $M(k,a,S)$. Applying the same observation to $-x$ gives lower bounds for squared negative parts.
+
+\paragraph{Distance two.}
+Let $v$ be the unique common neighbor. Its deficits from the two extrema sum to one, so $\alpha-x_v\in[L,J]$, where $L=1-j$ and $J=\ell$. In particular $L\le J$. Since $a-J\le x_v\le A-L$, we have $x_v^2\ge\max\{a-J,L-A,0\}^2$. On removing $v$, the total deficits in the two neighborhoods are at most $re-L$ and $sw-1+J$, respectively. These two sets and $\{p,q,v\}$ are pairwise disjoint. It follows that
+\begin{align}
+ U\ge {}& a^2+b^2+\max\{a-J,L-A,0\}^2 \notag\\
+ &+M(r-1,a,re-L)+M(s-1,b,sw-1+J).\label{eq:two-box}
+\end{align}
+
+\paragraph{Distance three.}
+Let $p,u,v,q$ be a shortest path. Since $N(p)$ and $N(q)$ are disjoint and exclude both extrema, we first obtain
+\begin{equation}\label{eq:three-base}
+ a^2+b^2+r(a-e)_+^2+s(b-w)_+^2\le U.
+\end{equation}
+The edge $uv$ gives additional information about both internal vertices. Indeed, $\alpha-x_v\ge1-j$, whereas \eqref{eq:local-average} and $f_u\le\theta$ give
+\[
+ \sum_{i\sim u}(\alpha-x_i)
+ =d_u(\alpha-x_u+\nu f_u)\le d_u(r+1)e .
+\]
+The mean of $x$ on $N(u)$ is at least $a-\ell-e$. Define
+\begin{equation*}
+ D=\max\left\{2,\left\lceil\frac{1-j}{(r+1)e}\right\rceil\right\},
+ \qquad X=(a-\ell-e)_+ .
+\end{equation*}
+Then $d_u\ge D$, and $N(u)$ contributes at least $DX^2$ to the squared norm. Both $u$ and $q$ are outside $N(u)$, which gives
+\begin{equation}\label{eq:internal-budget}
+ DX^2+(a-\ell)_+^2+b^2\le U .
+\end{equation}
+Interchanging the endpoints and using $-x$ gives a second copy of \eqref{eq:internal-budget}. In what follows this interchange sends
+\[
+ (a,A,b,B,e,w,r,s,\ell,j)\longmapsto (b,B,a,A,w,e,s,r,j,\ell).
+\]
+
+We also need the contribution outside the four path vertices. If $X>0$, then $\sum_{i\sim u} x_i\ge d_uX$, while $x_p+x_v\le A-b+j$. On summing $(y_+)^2\ge2Xy-X^2$ over $N(u)\setminus\{p,v\}$, we obtain
+\[
+ \sum_{i\in N(u)\setminus\{p,v\}}(x_i)_+^2
+ \ge P:=(D+2)X^2-2(A-b+j)_+X .
+\]
+For $X=0$ the inequality also holds. Denote by $P'$ the expression obtained from $P$ by interchanging the endpoints. It is a lower bound for squared negative parts outside the path. The other neighbors of $p$ give a second lower bound $M(r-1,a,re)$ for squared positive parts outside the path. Similarly the other neighbors of $q$ give $M(s-1,b,sw)$ for squared negative parts. Taking the larger bound for each sign counts no coordinate twice, since $(x_i)_+^2+(-x_i)_+^2=x_i^2$. Including the four path vertices gives the final condition
+\begin{align}
+ U\ge {}&a^2+b^2+(a-\ell)_+^2+(b-j)_+^2\notag\\
+ &+\max\{P,M(r-1,a,re)\}
+  +\max\{P',M(s-1,b,sw)\}.\label{eq:three-box}
+\end{align}
+
+\begin{lemma}\label{lem:geodesic-exclusion}
+If $n\ge14$ and both $G$ and $\overline G$ have diameter three, then at least one normalized gap is strictly greater than $2/(n-1)$.
+\end{lemma}
+\begin{proof}
+Under the contrary assumption the preceding bounds apply. For each of the $10\cdot405$ degree pairs and for each distance, start with the rectangle $[1/2,1]\times[0,1]$. At distance two retain a rectangle only when $L\le J$ and \eqref{eq:two-box} holds. At distance three impose \eqref{eq:three-base}, both copies of \eqref{eq:internal-budget}, and \eqref{eq:three-box}. Bisect both coordinate intervals of every retained rectangle. Their four closed products cover the parent, including its boundary.
+
+With these tests, no rectangle remains at depth seven. This finite arithmetic step is reproduced by \texttt{verify\_geodesic.py} in the supplementary material, using rational arithmetic throughout. At depth six, distance two already has no surviving rectangle. At distance three there are fifteen, all with $(r,s)=(1,7)$, and all their children are excluded at the next step. Lemma~\ref{lem:extremal-degrees} and the diameter hypothesis exhaust the possible endpoint distances.
+\end{proof}
+\section{An exact certificate for orders five through thirteen}\label{sec:finite}
+
+The computations in~\cite[Section~7]{majority} verify the conjecture exactly on all graphs of orders five through nine and on a specified list of $72\,677$ graphs of order ten. Our calculation starts with a structural observation in the proof of Kim and Madras~\cite[Proposition~4.2, Case~2]{KM}. Two pairs of vertices at distance three in opposite graphs determine an induced four-vertex path. We record the observation in a form that fixes the possible adjacencies of every remaining vertex.
+
+\begin{lemma}\label{lem:witness-path}
+If $G$ and $\overline G$ both have diameter three, then $G$ contains an induced path $xaby$ such that every vertex outside the path is adjacent to at least one of $a,b$ and to at most one of $x,y$.
+\end{lemma}
+\begin{proof}
+Choose $x,y$ at distance three in $G$ and $a,b$ at distance three in $\overline G$. The vertices $a,b$ are adjacent in $G$, and every other vertex is adjacent to at least one of them, since $a,b$ have no common neighbor in $\overline G$. Thus each of $a,b$ is at distance at most two from every vertex of $G$, so neither equals $x$ or $y$. The nonempty subsets of $\{a,b\}$ seen by $x$ and by $y$ are disjoint, since $x,y$ have no common neighbor in $G$. After exchanging $a$ and $b$ if necessary, the induced edges are precisely $xa,ab,by$. The same two common-neighbor restrictions give the assertion for all remaining vertices.
+\end{proof}
+
+Call $G$ the red graph and $\overline G$ the blue graph. An exterior vertex has three choices for its red neighbors in $\{a,b\}$ and three choices for those in $\{x,y\}$. Ordering the exterior vertices by these nine types reduces the initial list to $\binom{n+4}{8}$ multisets. Each multiset specifies every pair meeting the path. In every completion, $ab$ is a dominating red edge and $xy$ is a dominating blue edge, so both graphs are connected.
+
+For a fully specified connected graph $H$, the exact test in~\cite[Section~7, Eq.~(18)]{majority} checks positive semidefiniteness of $\vol(H)T(H)+2dd^T$, where $T(H)=(n-1)L(H)-2D(H)$ and $d$ is the degree vector. To certify strictness before all edges have been assigned, we construct a common lower bound for $T(H)$ over all completions. Both this lower bound and the vector used in its rank-one correction depend only on the partial coloring.
+
+\begin{lemma}\label{lem:completion-certificate}
+Fix a color in a partial coloring. Let $F$ be the spanning graph of edges assigned that color, $U$ the spanning graph of unassigned pairs, and $w$ the degree vector of $F\cup U$. Set
+\[
+ T_0=(n-1)L(F)-2D(F)-Q(U).
+\]
+If $T_0+ww^{T}$ is positive definite, then every connected completion $H$ in this color satisfies $\nu_2(H)>2/(n-1)$.
+\end{lemma}
+\begin{proof}
+When an unassigned pair $ij$ receives the chosen color, $T_0$ increases by $(n-2)(e_i-e_j)(e_i-e_j)^T$, where $e_i$ denotes the $i$th coordinate vector. When it receives the other color, $T_0$ increases by $(e_i+e_j)(e_i+e_j)^T$. Consequently $T(H)\succeq T_0$. On $w^\perp$, the quadratic form of $T_0$ agrees with that of $T_0+ww^T$. It follows that $T(H)$ has at least $n-1$ positive eigenvalues. Since $D(H)$ is invertible, congruence by $D(H)^{-1/2}$ identifies this inertia with that of the normalized Laplacian multiplied by $n-1$ and shifted by $-2I$. Its least eigenvalue is $-2$, so its second eigenvalue is positive.
+\end{proof}
+
+\begin{lemma}\label{lem:finite-orders}
+If $5\le n\le13$ and both complementary graphs have diameter three, then $\max\{\nu_2(G),\nu_2(\overline G)\}>2/(n-1)$.
+\end{lemma}
+\begin{proof}
+For each multiset, apply Lemma~\ref{lem:completion-certificate} in both colors, stopping as soon as one succeeds. If neither color succeeds, choose an unassigned pair and test both assignments recursively. Lemma~\ref{lem:witness-path} ensures that these binary trees cover every graph under consideration. The positive definiteness test uses Sylvester's criterion with the fraction-free elimination of Bareiss~\cite{Bareiss}. At each step it checks that the division is exact and that the next leading principal minor is positive.
+
+Table~\ref{tab:finite-orders} records the complete calculation. A certified leaf is a partial coloring for which the matrix test succeeds. The program raises an error if it reaches a complete coloring without a certificate. Every leaf was certified, including all cases for orders ten through thirteen. The calculation can be reproduced with the supplementary script by running \texttt{python3 verify\_p4.py 5 13}.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Binary trees for the nine exterior adjacency types. Each type multiset contributes one root.}\label{tab:finite-orders}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & Type multisets & Nodes tested & Certified leaves\\
+\midrule
+5  & 9       & 9         & 9         \\
+6  & 45      & 45        & 45        \\
+7  & 165     & 173       & 169       \\
+8  & 495     & 513       & 504       \\
+9  & 1,287   & 1,461     & 1,374     \\
+10 & 3,003   & 4,251     & 3,627     \\
+11 & 6,435   & 13,441    & 9,938     \\
+12 & 12,870  & 48,586    & 30,728    \\
+13 & 24,310  & 206,240   & 115,275   \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+If one side has diameter at most two, Lemma~\ref{lem:diameters} and Proposition~\ref{prop:equality} give the lower bound. For equality this side must be $K_1\vee(K_m\sqcup K_m)$, and its complement $K_{m,m}\sqcup K_1$ has gap zero. Thus the stated pair attains equality. In all remaining cases both diameters are three. Lemma~\ref{lem:finite-orders} covers $5\le n\le13$ and Lemma~\ref{lem:geodesic-exclusion} covers $n\ge14$, with strict inequality in each case.
+\end{proof}
+
+\section*{Supplementary material and code availability}
+The accompanying archive contains the two verification programs, their expected outputs and instructions for reproducing both calculations with Python~3.10 or later. The programs generate their inputs from the inequalities in Section~\ref{sec:geodesic} and the vertex types in Section~\ref{sec:finite}, and require only the Python standard library.
+
+% Before submission insert the authors' approved funding and competing-interest
+% statements and any required author contributions and acknowledgments.
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+OpenAI's ChatGPT and Codex were used to explore proof strategies, develop the mathematical arguments, write and test the verification programs, and draft and edit the manuscript.
+% Add the publisher's author-review and responsibility statement once all authors
+% have reviewed the proof, programs, references and text and approved this disclosure.
+
+\begin{thebibliography}{9}
+\bibitem{ACTT}
+S.G. Aksoy, F. Chung, M. Tait, J. Tobin, The maximum relaxation time of a random walk, Adv. Appl. Math. 101 (2018) 1--14.
+\href{https://doi.org/10.1016/j.aam.2018.07.002}{doi:10.1016/j.aam.2018.07.002}.
+
+\bibitem{majority}
+Anonymous, Strict majority partitions and weighted certificates for normalized Laplacian gaps, preprint, version 0.1.0-candidate, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.23336669}{doi:10.5281/zenodo.23336669}.
+
+\bibitem{Bareiss}
+E.H. Bareiss, Sylvester's identity and multistep integer-preserving Gaussian elimination, Math. Comp. 22 (1968) 565--578.
+\href{https://doi.org/10.1090/S0025-5718-1968-0226829-0}{doi:10.1090/S0025-5718-1968-0226829-0}.
+
+\bibitem{EK}
+M. Einollahzadeh, M.M. Karkhaneei, On the lower bound of the sum of the algebraic connectivity of a graph and its complement, J. Combin. Theory Ser. B 151 (2021) 235--249.
+\href{https://doi.org/10.1016/j.jctb.2021.06.007}{doi:10.1016/j.jctb.2021.06.007}.
+Author version: \href{https://arxiv.org/abs/1901.02047v2}{arXiv:1901.02047v2}.
+
+\bibitem{FKK}
+J.N. Faught, M. Kempton, A. Knudson, A Nordhaus--Gaddum type problem for the normalized Laplacian spectrum and graph Cheeger constant, Appl. Math. Comput. 480 (2024) 128920.
+\href{https://doi.org/10.1016/j.amc.2024.128920}{doi:10.1016/j.amc.2024.128920}.
+Author version: \href{https://arxiv.org/abs/2304.01979}{arXiv:2304.01979}.
+
+\bibitem{KM}
+S. Kim, N. Madras, A Nordhaus--Gaddum problem for the spectral gap of a graph, J. Graph Theory 110 (2025) 132--144.
+\href{https://doi.org/10.1002/jgt.23253}{doi:10.1002/jgt.23253}.
+\end{thebibliography}
+\end{document}

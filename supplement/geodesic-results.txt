@@ -1,0 +1,2 @@
+distance 2, surviving degree pairs []
+distance 3, surviving degree pairs []
